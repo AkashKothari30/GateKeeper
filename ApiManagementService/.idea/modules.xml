@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/ApiManagementService.iml" filepath="$PROJECT_DIR$/.idea/ApiManagementService.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ApiManagmentService/ApiManagmentService.iml" filepath="$PROJECT_DIR$/ApiManagmentService/ApiManagmentService.iml" />
+    </modules>
+  </component>
+</project>
