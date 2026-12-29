@@ -1,0 +1,60 @@
+
+services:
+  # API Management Service
+  - type: web
+    name: gatekeeper-api-management
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ApiManagementService/ApiManagmentService
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GATEKEEPER_KAFKA_SERVERS
+        sync: false
+
+  # Smart Gateway Service
+  - type: web
+    name: gatekeeper-smart-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: SmartGatewayService/SmartGatewayService
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    envVars:
+      - key: GATEKEEPER_MANAGEMENT_URL
+        sync: false
+      - key: GATEKEEPER_GATEWAY_USERNAME
+        sync: false
+      - key: GATEKEEPER_GATEWAY_PASSWORD
+        sync: false
+      - key: GATEKEEPER_KAFKA_SERVERS
+        sync: false
+      - key: GATEKEEPER_REDIS_HOST
+        sync: false
+      - key: GATEKEEPER_REDIS_PORT
+        sync: false
+
+  # Analytics Service
+  - type: web
+    name: gatekeeper-analytics
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: AnalyticsService/AnalyticsService
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    envVars:
+      - key: GATEKEEPER_MONGO_URI
+        sync: false
+      - key: GATEKEEPER_KAFKA_SERVERS
+        sync: false
